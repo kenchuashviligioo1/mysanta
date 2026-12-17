@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #faf4ea; /* თბილი თოვლისფერი */
+  --color-card: #ffffff;
+  --color-line: rgba(31, 92, 69, 0.16);
+  --color-red: #7a1c36; /* მთავარი ღილაკები */
+  --color-green: #1f5c45; /* ნაძვისფერი: მონიშვნა და აქცენტები */
+  --color-tint: #f3e8d8;
+  --color-berry: #4b1122; /* მთავარი სექციის ფონი */
+  --color-honey: #e9c46a; /* აქცენტი მუქ წითელზე */
+  --color-fg: #1d2a25;
+  --color-muted: #55625c;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-georgian), system-ui, sans-serif;
+  --font-serif: var(--font-serif-georgian), Georgia, serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-card shadow-sm;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-red px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-line {
+    @apply inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-green;
+  }
+  .input {
+    @apply mt-2 w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-fg placeholder:text-muted/60 focus:border-green focus:outline-none;
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}

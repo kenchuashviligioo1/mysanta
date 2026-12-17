@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // შეკვეთებს კითხულობს და წერს მხოლოდ სერვერი (Admin SDK წესებს გვერდს უვლის)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
