@@ -52,10 +52,14 @@ Firebase Console → Firestore → `orders`. სტატუსები: `PENDI
 თუ `payment.needsReview` არის `true`, შეკვეთა ხელით გადაამოწმე.
 
 ## მეილი და კაბინეტი
-1. resend.com → ანგარიში → **Domains** → დაამატე და დაადასტურე `mysanta.ge` (DNS ჩანაწერებით).
-2. **API Keys → Create** და ჩაწერე `RESEND_API_KEY`-ში. `EMAIL_FROM=MySanta <noreply@mysanta.ge>`.
-3. ადმინ პანელში შეკვეთაზე: ჩასვი ვიდეოს ბმული → „ბმულის შენახვა“ → „დადასტურება და მეილის გაგზავნა“.
-4. კლიენტი შედის `/account/login`-ზე ელფოსტითა და კოდით.
+1. emailjs.com → **Email Services → Add New Service** (Gmail და ა.შ.) → დააკოპირე **Service ID**.
+2. **Email Templates → Create**: Subject `{{child_name}}-ის სანტას ვიდეო მზადაა`, To Email `{{to_email}}`,
+   Content → Code Editor-ში ჩასვი `docs/emailjs-template.html`. დააკოპირე **Template ID**.
+3. **Account → General** → Public Key; **Account → API keys** → Private Key.
+4. **Account → Security** → ჩართე „Allow EmailJS API for non-browser applications“ (სერვერიდან გაგზავნა სხვანაირად არ მუშაობს).
+5. ჩაწერე `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY`.
+6. ადმინ პანელში შეკვეთაზე: ჩასვი ვიდეოს ბმული → „ბმულის შენახვა“ → „დადასტურება და მეილის გაგზავნა“.
+7. კლიენტი შედის `/account/login`-ზე ელფოსტითა და კოდით.
 
 Google Drive-ის ფაილს აყენებ წვდომაზე „ყველა, ვისაც აქვს ბმული“.
 
