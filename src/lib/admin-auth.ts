@@ -8,8 +8,11 @@ const HOURS = 12;
 
 function sign(payload: string): string {
   const secret = process.env.PHOTO_LINK_SECRET;
-  if (!secret || secret.length < 32) throw new Error("PHOTO_LINK_SECRET is missing or too short");
-  return createHmac("sha256", secret).update(`admin-session|${payload}`).digest("hex");
+  if (!secret || secret.length < 32)
+    throw new Error("PHOTO_LINK_SECRET is missing or too short");
+  return createHmac("sha256", secret)
+    .update(`admin-session|${payload}`)
+    .digest("hex");
 }
 
 /** ადმინია ის, ვისი UID-იც დოკუმენტად წერია Firestore-ის admins კოლექციაში */
@@ -18,8 +21,13 @@ async function hasAdminRole(uid: string): Promise<boolean> {
 }
 
 /** მეილს და პაროლს ამოწმებს Firebase Authentication */
-export async function signIn(email: string, password: string): Promise<boolean> {
-  const apiKey = process.env.FIREBASE_WEB_API_KEY;
+export async function signIn(
+  email: string,
+  password: string,
+): Promise<boolean> {
+  const apiKey =
+    process.env.FIREBASE_WEB_API_KEY ||
+    process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
   if (!apiKey) throw new Error("FIREBASE_WEB_API_KEY is missing");
 
   const res = await fetch(
@@ -27,7 +35,11 @@ export async function signIn(email: string, password: string): Promise<boolean> 
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: email.trim(), password, returnSecureToken: true }),
+      body: JSON.stringify({
+        email: email.trim(),
+        password,
+        returnSecureToken: true,
+      }),
       cache: "no-store",
       signal: AbortSignal.timeout(10_000),
     },
@@ -66,7 +78,8 @@ export async function isAdmin(): Promise<boolean> {
 
   const expected = Buffer.from(sign(`${uid}.${expires}`));
   const given = Buffer.from(signature);
-  if (given.length !== expected.length || !timingSafeEqual(given, expected)) return false;
+  if (given.length !== expected.length || !timingSafeEqual(given, expected))
+    return false;
 
   // admins-იდან წაშლისთანავე წვდომა უქმდება
   return hasAdminRole(uid);
